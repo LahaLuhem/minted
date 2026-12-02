@@ -64,9 +64,15 @@ extension type const PhoneNumber._(String value) {
     );
   }
 
-  /// The national number grouped the country's way, without the trunk prefix: `(202) 555-0119`.
+  /// The international form, grouped for display: `+33 6 55 57 05 76`. [value] stays compact.
+  String get formatted => _parsed.format();
+
+  /// [nationalNumber] grouped the country's way, without the trunk prefix: `(202) 555-0119`.
   // Not .national, which adds the trunk prefix.
-  String formatNational() => _parsed.format(format: .nsn);
+  String get formattedNationalNumber => _parsed.format(format: .nsn);
+
+  /// The same as [formattedNationalNumber].
+  String formatNational() => formattedNationalNumber;
 
   /// A `tel:` URI for this number, `tel:+442079460958`, per [RFC 3966](https://www.rfc-editor.org/rfc/rfc3966).
   Uri get telUri => Uri(scheme: 'tel', path: value);

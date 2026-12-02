@@ -139,7 +139,7 @@ void main() {
 
     // Digits, not strings: upstream regroups numbers in patch releases.
     scenarioOutline<String>(
-      'formatNational leaves off the trunk prefix',
+      'formattedNationalNumber groups the national number, with no trunk prefix',
       examples: {
         'France drops its 0': '+33 6 55 57 05 76',
         'Russia drops its 8': '+7 912 345-67-89',
@@ -149,11 +149,21 @@ void main() {
       },
       outline: (input) {
         final parsedPhone = PhoneNumber.tryParse(input)!;
+        final nationalDigits = parsedPhone.nationalNumber.asString;
+        final formattedNational = parsedPhone.formattedNationalNumber;
 
-        check(parsedPhone.formatNational().replaceAll(RegExp(r'\D'), ''))
-            .equals(parsedPhone.nationalNumber.asString);
+        check(formattedNational.replaceAll(RegExp(r'\D'), '')).equals(nationalDigits);
+        check(formattedNational.length).isGreaterThan(nationalDigits.length);
       },
     );
+
+    // Argentina writes its mobile 9 as 15 nationally, so gluing the parts together gets it wrong.
+    scenario('formatted shows the same number as value, grouped for display', () {
+      final parsedPhone = PhoneNumber.tryParse('+54 9 11 2345-6789')!;
+
+      check(parsedPhone.formatted.replaceAll(RegExp(r'[^+\d]'), '')).equals(parsedPhone.value);
+      check(parsedPhone.formatted.length).isGreaterThan(parsedPhone.value.length);
+    });
 
     scenario('getOrThrow throws MintedFormatError for invalid parts', () {
       check(

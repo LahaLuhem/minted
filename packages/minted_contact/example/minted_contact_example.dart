@@ -24,6 +24,7 @@ void main() {
   print(phone.value); // +33655570576
   print(phone.type); // PhoneNumberType.mobile
   print(phone.telUri); // tel:+33655570576
+  print(phone.formatted); // +33 6 55 57 05 76
 
   print(
     PhoneNumberConstants.exampleGb.formatNational(),

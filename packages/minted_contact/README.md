@@ -47,12 +47,15 @@ Email.tryParse('not-an-email');   // null, nothing thrown
 // the domain is a String because it isn't always a hostname (address literals, IDNs):
 email.domainAsHostname().getOrNull();   // Hostname('example.com'), null for those
 
-// PhoneNumber normalises to E.164. National-format input takes a region hint;
+// PhoneNumber normalises to E.164. National-format input takes a region hint,
 // international ('+…') input doesn't:
 final phone = PhoneNumber.tryParse('0 655 5705 76', region: 'FR')!;
 phone.value;   // '+33655570576'
 phone.type;    // PhoneNumberType.mobile
 phone.telUri;  // tel:+33655570576
+
+phone.formatted;                // '+33 6 55 57 05 76'
+phone.formattedNationalNumber;  // '6 55 57 05 76', no trunk prefix
 
 PhoneNumber.tryParse('0 655 5705 76');   // null, no region given
 ```
