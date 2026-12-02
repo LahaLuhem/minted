@@ -9,8 +9,6 @@ const namedNumbers = <PhoneNumber>{PhoneNumberConstants.exampleUs, PhoneNumberCo
 
 void main() {
   feature('PhoneNumber', () {
-    // A String canonical means "accepted and normalised to this E.164". Null means "rejected", and
-    // national-format input resolves only with a region.
     scenarioOutline<({String input, String? region, String? canonical})>(
       'PhoneNumber.tryParse resolves valid numbers to E.164 and rejects the rest',
       examples: {
@@ -108,7 +106,7 @@ void main() {
       check(PhoneNumber.parse('+33 655 5705 76').isSuccess).isTrue;
     });
 
-    scenario('tryParse still yields a plain null, unchanged by the outcome underneath', () {
+    scenario('tryParse yields null for invalid input', () {
       check(PhoneNumber.tryParse('not-a-number')).isNull;
       check(PhoneNumber.tryParse('+33 655 5705 76')?.value).equals('+33655570576');
     });
@@ -139,11 +137,25 @@ void main() {
       check(PhoneNumber.tryParse('+33 1 42 68 53 00')!.type).equals(PhoneNumberType.fixedLine);
     });
 
-    scenario('formatNational renders the local display form', () {
-      check(PhoneNumber.tryParse('+33 6 55 57 05 76')!.formatNational()).equals('6 55 57 05 76');
-    });
+    // Digits, not strings: upstream regroups numbers in patch releases.
+    scenarioOutline<String>(
+      'formatNational leaves off the trunk prefix',
+      examples: {
+        'France drops its 0': '+33 6 55 57 05 76',
+        'Russia drops its 8': '+7 912 345-67-89',
+        'Hungary drops its 06': '+36 20 123 4567',
+        'the US has none to drop': '+1 201-555-0123',
+        "Italy's leading 0 is part of the number": '+39 02 1234 5678',
+      },
+      outline: (input) {
+        final parsedPhone = PhoneNumber.tryParse(input)!;
 
-    scenario('a caller who asserts the parts gets the throw back through getOrThrow', () {
+        check(parsedPhone.formatNational().replaceAll(RegExp(r'\D'), ''))
+            .equals(parsedPhone.nationalNumber.asString);
+      },
+    );
+
+    scenario('getOrThrow throws MintedFormatError for invalid parts', () {
       check(
             () => PhoneNumber.fromComponents(
               countryCode: '33',
@@ -155,7 +167,7 @@ void main() {
           .equals(PhoneNumberFailure.invalid);
     });
 
-    scenario('every named constant parses back to itself, unchanged', () {
+    scenario('every named constant parses back to itself', () {
       for (final number in namedNumbers) {
         check(
           PhoneNumber.tryParse(number.value)?.value,
