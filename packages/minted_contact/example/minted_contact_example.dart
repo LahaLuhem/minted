@@ -27,7 +27,7 @@ void main() {
   print(phone.formatted); // +33 6 55 57 05 76
 
   print(
-    PhoneNumberConstants.exampleGb.formatNational(),
+    PhoneNumberConstants.exampleGb.formattedNationalNumber,
   ); // 20 7946 0148  (RFC 6116's own example number)
   // #endregion
 }

@@ -77,9 +77,9 @@ examples, both inside a range a regulator keeps for fiction.
 // const, which tryParse(…)! can never be
 const escalation = <Email>[EmailConstants.abuse, EmailConstants.security, EmailConstants.noc];
 
-EmailConstants.postmaster.value;                   // 'postmaster@example.com'
-EmailConstants.noReply.mailtoUri;                  // mailto:no-reply@example.com
-PhoneNumberConstants.exampleGb.formatNational();   // '20 7946 0148'
+EmailConstants.postmaster.value;                          // 'postmaster@example.com'
+EmailConstants.noReply.mailtoUri;                         // mailto:no-reply@example.com
+PhoneNumberConstants.exampleGb.formattedNationalNumber;   // '20 7946 0148'
 ```
 
 > **Some are habit, not standard.** No RFC names `admin`, `root` or `no-reply`. Treat a match as a

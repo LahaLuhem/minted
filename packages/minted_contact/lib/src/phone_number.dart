@@ -72,6 +72,7 @@ extension type const PhoneNumber._(String value) {
   String get formattedNationalNumber => _parsed.format(format: .nsn);
 
   /// The same as [formattedNationalNumber].
+  @Deprecated('Use formattedNationalNumber.')
   String formatNational() => formattedNationalNumber;
 
   /// A `tel:` URI for this number, `tel:+442079460958`, per [RFC 3966](https://www.rfc-editor.org/rfc/rfc3966).
