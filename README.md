@@ -36,7 +36,8 @@ want**: the pub.dev landing page, with the type catalogue and usage guide. This 
 ## Working in this repo
 
 It is a [pub workspace](https://dart.dev/tools/pub/workspaces): one resolution, one root
-`pubspec.lock`, shared by every member.
+`pubspec.lock`, shared by every member. It's committed, and Dependabot's weekly PRs move it
+([why](./APPENDIX.md#committed-lockfile)).
 
 ```bash
 dart pub get             # once at the root, resolves every member

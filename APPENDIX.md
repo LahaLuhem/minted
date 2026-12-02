@@ -9,6 +9,7 @@ explicit `<a id="…">` anchors and keep them stable across renames.
 - [`AGENTS.md` and `CLAUDE.md` are symlinks into `.ai/`](#ai-files-symlinked)
 - [Pure-Dart package, no Flutter dependency](#pure-dart-not-flutter)
 - [CI's Dart can drift from a local FVM install](#ci-sdk-toolchain)
+- [The workspace lock is committed](#committed-lockfile)
 - [Parse, don't validate](#parse-dont-validate)
 - [Extension type vs immutable class](#extension-type-representation)
 - [Compose from modelled parts, don't re-derive them](#compose-from-modelled-parts)
@@ -81,6 +82,26 @@ curl -s https://storage.googleapis.com/flutter_infra_release/releases/releases_l
 ```
 
 Compare that against `dart --version`, and `fvm install stable` closes any gap.
+
+---
+
+<a id="committed-lockfile"></a>
+## The workspace lock is committed
+
+Dart's docs say a library shouldn't commit its `pubspec.lock`, so CI always tests the newest
+versions. That only works while CI runs, though. `phone_numbers_parser` 9.1.0 started putting the
+trunk prefix (France's `0`) in front of what `formatNational` returned. Nothing changed in this
+repo, so nothing ran, and consumers spotted it before we did.
+
+With the lock in git, CI tests exactly what's in it. A new release only gets in through
+Dependabot's weekly PR, which runs the whole suite, so a break turns that PR red instead of
+someone's unrelated one. Consumers still pick their own versions, so they can meet a release up to a
+week before we do.
+
+| Passed over                        | Why not                                                                   |
+|------------------------------------|---------------------------------------------------------------------------|
+| A scheduled CI run                 | It only checks now and then, and GitHub turns it off after 60 quiet days  |
+| Capping each dependency at a minor | Patches still get through, pub.dev docks points, and apps can get stuck   |
 
 ---
 

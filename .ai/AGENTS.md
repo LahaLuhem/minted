@@ -27,6 +27,9 @@ feature: identical method names and the same failure model across every type.
 - **CI is [dartender](https://github.com/LahaLuhem/dartender)'s**, shared with the maintainer's
   other packages. `.github/workflows/` holds the callers its setup writes, which its next run
   rewrites. Every job takes its Dart from Flutter stable.
+- **The root `pubspec.lock` is committed**, so CI tests what is in git, and a new upstream release
+  gets in only through Dependabot's weekly PR. Commit lock changes with the pubspec change that
+  caused them. [rationale][apx-committed-lockfile]
 - **`dependency_validator`** guards each package's dependency set, per package, and is what caught
   core still declaring engines after their types moved out. `dart_dependency_validator.yaml` scopes
   it to the published surface and skips the example. dartender's CI activates it globally, so no
@@ -327,6 +330,7 @@ rules to keep in working memory:
   `git status`, as the record of your change.
 
 [apx-claim-in-source]: ../packages/minted/APPENDIX.md#claim-in-source
+[apx-committed-lockfile]: ../APPENDIX.md#committed-lockfile
 [apx-constraint-types]: ../packages/minted_constraints/APPENDIX.md#constraint-types
 [apx-constraints-package]: ../packages/minted_constraints/APPENDIX.md#constraints-package
 [apx-packaging-core-and-companions]: ../APPENDIX.md#packaging-core-and-companions
