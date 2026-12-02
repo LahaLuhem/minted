@@ -1,3 +1,14 @@
+## Unreleased
+### Added
+- `PhoneNumber.formatted`, the whole number ready to show as is: `+33 6 55 57 05 76`
+- `PhoneNumber.formattedNationalNumber`, the national number without its trunk prefix
+
+### Deprecated
+- `PhoneNumber.formatNational`, use `formattedNationalNumber` instead
+
+### Fixed
+- `PhoneNumber.formatNational` leaves off the trunk prefix again, as documented
+
 ## [1.2.0] - 2026-11-23
 ### Changed
 - Require Dart 3.14
