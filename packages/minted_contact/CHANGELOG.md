@@ -1,4 +1,4 @@
-## Unreleased
+## [1.2.1] - 2026-12-02
 ### Added
 - `PhoneNumber.formatted`, the whole number ready to show as is: `+33 6 55 57 05 76`
 - `PhoneNumber.formattedNationalNumber`, the national number without its trunk prefix
@@ -36,6 +36,7 @@
 ### Added
 - \[#60\] First release, split out of `minted` 2.x: Email and PhoneNumber
 
+[1.2.1]: https://github.com/LahaLuhem/minted/compare/minted_contact-1.2.0...minted_contact-1.2.1
 [1.2.0]: https://github.com/LahaLuhem/minted/compare/minted_contact-1.1.0...minted_contact-1.2.0
 [1.1.0]: https://github.com/LahaLuhem/minted/compare/minted_contact-1.0.2...minted_contact-1.1.0
 [1.0.2]: https://github.com/LahaLuhem/minted/compare/minted_contact-1.0.1...minted_contact-1.0.2
