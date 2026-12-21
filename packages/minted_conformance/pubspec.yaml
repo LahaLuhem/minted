@@ -13,7 +13,7 @@ resolution: workspace
 
 # All dev: there is no lib/, so every sibling is used only by the suites that sweep across them.
 dev_dependencies:
-  analyzer: ^14.7.0
+  analyzer: ^14.8.0
   checks: ^0.4.0
   minted: ^3.2.0
   minted_chronology: ^1.2.0
