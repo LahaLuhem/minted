@@ -121,7 +121,7 @@ pipeline-owned (see *Forbidden* below). Don't plan or make a CHANGELOG edit or a
   over unverified:
 
   ```bash
-  docker run --rm -v "$PWD":/work -w /work ghcr.io/lahaluhem/linterpol:latest sh -c 'actionlint && rumdl check . && ryl .'
+  docker compose -f .github/compose.yaml run --rm lint sh -c 'actionlint && rumdl check . && ryl .'
   ```
 
 - `dart pub publish --dry-run` clean if the change is publish-relevant, apart from its warning about

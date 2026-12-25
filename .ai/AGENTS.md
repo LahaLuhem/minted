@@ -36,7 +36,8 @@ feature: identical method names and the same failure model across every type.
   pubspec lists it.
 - **Container-based linters** (`actionlint` for workflows, `rumdl` for Markdown, `ryl` for YAML)
   run from the [`linterpol`](https://github.com/LahaLuhem/linterpol) Docker image, not local
-  installs, so Docker is the only requirement. The check set and image tag live in one manifest,
+  installs, so Docker is the only requirement. Its version is in
+  [`.github/compose.yaml`](../.github/compose.yaml), and the check set in
   [`.github/lint-checks.json`](../.github/lint-checks.json), which dartender's setup writes and CI
   reads. A linter only `minted` needs goes in a workflow of its own, since the setup's next run
   rewrites the manifest. Per-tool config tuned to the repo lives in `.rumdl.toml` and
